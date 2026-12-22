@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Life Wheel & Goal Planner — Free Year-End Review Tool</title>
+<meta name="description" content="Free interactive 2026 life balance wheel and 2027 goal planner. Score 8 life areas, see your Life Score, set 3 measurable 2027 goals and download a shareable card. No sign-up, data stays in your browser.">
+<meta property="og:title" content="2027 Life Wheel & Goal Planner">
+<meta property="og:description" content="Score your 2026 across 8 life areas, find your #1 focus for 2027, and download a shareable card.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213d'/%3E%3Cpolygon points='32,8 54,24 46,52 18,52 10,24' fill='none' stroke='%23f2b544' stroke-width='4'/%3E%3Cpolygon points='32,18 45,28 40,44 24,44 19,28' fill='%23f2b544'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#14213d;--ink2:#1f2f52;--muted:#5b6475;--bg:#f7f5f0;--card:#ffffff;--line:#e6e1d6;--gold:#e0a526;--goldl:#fbf0d6;--teal:#1f7a8c;--coral:#d9554f;--green:#2e7d5b;--blue:#2f5fa8;--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.hero{background:radial-gradient(1200px 500px at 80% -10%,#2a3f6e 0%,var(--ink) 55%);color:#fff;padding:28px 0 44px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.brand svg{width:28px;height:28px}
+.top nav a{color:#d7deee;text-decoration:none;margin-left:18px}
+.top nav a:hover{color:#fff}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:34px 0 12px;letter-spacing:-.5px}
+.hero h1 span{color:#f2b544}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:#d7deee;max-width:680px;margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:13px;color:#eef2fb}
+section{padding:34px 0}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:1px}
+h2{font-size:clamp(22px,3vw,30px);margin:6px 0 6px;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 1px 2px rgba(20,33,61,.04)}
+.wheel{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{padding:22px}
+.slider-row{display:grid;grid-template-columns:150px 1fr 44px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed #eee8dc}
+.slider-row:last-child{border-bottom:none}
+.slider-row label{font-weight:600;font-size:15px}
+.slider-row output{font-weight:800;text-align:center;background:var(--goldl);border-radius:8px;padding:3px 0;color:#8a6410}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--gold) 0 var(--p,50%),#e9e4d8 var(--p,50%) 100%);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer}
+#radar{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat{border-radius:14px;padding:12px 14px;background:#f6f4ee;border:1px solid var(--line)}
+.stat .k{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:22px;font-weight:800;margin-top:2px}
+.stat.score .v{font-size:30px;color:var(--ink)}
+.stat.strength{background:#e8f3ee;border-color:#cfe6da}.stat.strength .v{color:var(--green)}
+.stat.focus{background:#fdecea;border-color:#f5d2cf}.stat.focus .v{color:var(--coral)}
+.stat .v.small{font-size:17px;line-height:1.25}
+.goals{display:grid;gap:14px}
+.goal{display:grid;grid-template-columns:36px 2.2fr 1fr 1fr;gap:12px;align-items:end;padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.goal .n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#f2b544;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:4px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+input[type=text],input[type=email]{width:100%;font:inherit;padding:10px 12px;border:1px solid #d9d3c5;border-radius:10px;background:#fbfaf7;color:var(--ink)}
+input[type=text]:focus,input[type=email]:focus{outline:2px solid #f2b544;border-color:#f2b544;background:#fff}
+.theme-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.share{background:linear-gradient(135deg,#14213d,#22345c);color:#fff;border-radius:22px;padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.share h2{color:#fff}
+.share .sub{color:#c9d2e6}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{border:none;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .08s ease,filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:#f2b544;color:#14213d}.btn.gold:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.preview{background:#fff;border-radius:16px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+#cardPreview{width:100%;height:auto;display:block;border-radius:10px}
+.pro{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;padding:30px;align-items:center}
+.pro ul{padding-left:0;list-style:none;margin:10px 0 18px}
+.pro li{padding:6px 0 6px 30px;position:relative}
+.pro li:before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#e8f3ee;color:var(--green);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.price{display:inline-block;background:var(--goldl);color:#8a6410;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
+.mock{background:#f6f4ee;border:1px solid var(--line);border-radius:16px;padding:16px}
+.mock .sheet{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;font-size:14px}
+.mock .sheet b{color:var(--ink)}
+.mock .sheet span{color:var(--muted);font-size:13px}
+footer{padding:30px 0 40px;color:var(--muted);font-size:13px;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(10,16,32,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:26px;position:relative;max-height:92vh;overflow:auto}
+.modal h3{margin:0 0 6px;font-size:22px}
+.close{position:absolute;right:14px;top:12px;border:none;background:#f1eee6;border-radius:50%;width:34px;height:34px;font-size:18px;cursor:pointer}
+.modal ul{padding-left:20px;margin:10px 0}
+.modal .row{display:flex;gap:8px;margin-top:8px}
+.note{font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,33,61,.94);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:60;font-size:14px}
+@media (max-width:860px){
+ .wheel,.share,.pro{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}.stats .score{grid-column:1 / -1}
+ .goal{grid-template-columns:36px 1fr 1fr}.goal .g-title{grid-column:2 / -1}
+ .theme-row{grid-template-columns:1fr}
+ .top nav a{margin-left:12px}
+}
+@media (max-width:480px){
+ .slider-row{grid-template-columns:112px 1fr 38px;gap:8px}
+ .wrap{padding:0 14px}
+ .panel,.pro,.share{padding:18px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#f2b544"/><polygon points="32,10 52,25 45,50 19,50 12,25" fill="none" stroke="#14213d" stroke-width="4"/><polygon points="32,20 44,29 40,43 24,43 20,29" fill="#14213d"/></svg> 2027 Life Wheel</div>
+      <nav><a href="#wheel">Wheel</a><a href="#goals">Goals</a><a href="#share">Share</a><a href="#pro">Pro</a></nav>
+    </div>
+    <h1>Review 2026.<br>Design your <span>2027</span>.</h1>
+    <p class="lead">Score your life across 8 areas, see your Life Score and the one area to focus on next year, set 3 measurable goals, and download a card worth sharing.</p>
+    <div class="pills"><span class="pill">Free</span><span class="pill">No sign-up</span><span class="pill">Works on phone &amp; desktop</span><span class="pill">Your data stays in your browser</span></div>
+  </div>
+</header>
+
+<main>
+<section id="wheel">
+  <div class="wrap">
+    <div class="step">Step 1 · 2026 review</div>
+    <h2>Your 2026 Life Balance Wheel</h2>
+    <p class="sub">Move each slider from 1 (not satisfied) to 10 (thriving). The wheel updates as you go.</p>
+    <div class="wheel">
+      <div class="card panel" id="sliders"></div>
+      <div class="card panel">
+        <svg id="radar" viewBox="0 0 420 380" role="img" aria-label="Life balance wheel radar chart"></svg>
+        <div class="stats">
+          <div class="stat score"><div class="k">Life Score</div><div class="v" id="lifeScore">–</div></div>
+          <div class="stat strength"><div class="k">Top strength</div><div class="v small" id="strength">–</div></div>
+          <div class="stat focus"><div class="k">#1 focus for 2027</div><div class="v small" id="focus">–</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="wrap">
+    <div class="step">Step 2 · 2027 goals</div>
+    <h2>Your Top 3 Measurable Goals for 2027</h2>
+    <p class="sub">Make each goal countable: where you start, and where you want to be by December 2027.</p>
+    <div class="card panel">
+      <div class="goals" id="goalList"></div>
+      <div class="theme-row">
+        <div><label class="f" for="theme">My 2027 in 3 words</label><input type="text" id="theme" maxlength="40" placeholder="e.g. Focus · Health · Courage"></div>
+        <div><label class="f" for="myname">Your name (optional, shown on the card)</label><input type="text" id="myname" maxlength="30" placeholder="e.g. Alex"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="share">
+  <div class="wrap">
+    <div class="share">
+      <div>
+        <div class="step" style="color:#f2b544">Step 3 · Share</div>
+        <h2>Download your 2027 Life Wheel card</h2>
+        <p class="sub">A crisp 1080 × 1080 PNG with your wheel, Life Score, Top 3 goals and 2027 theme. Post it on X, LinkedIn or Instagram, and tag a friend who's planning their year.</p>
+        <div class="btns">
+          <button class="btn gold" id="downloadBtn">⬇ Download My 2027 Life Wheel Card</button>
+          <button class="btn ghost" id="shareXBtn">Share on X</button>
+        </div>
+        <p class="note" id="savedNote" style="color:#aeb9d3;margin-top:12px">Everything you type is saved automatically in this browser.</p>
+      </div>
+      <div class="preview"><canvas id="cardPreview" width="1080" height="1080" aria-label="Preview of your share card"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="wrap">
+    <div class="card pro">
+      <div>
+        <span class="price">Pro Bundle · $9</span>
+        <h2>2026 Review × 2027 Complete Workbench</h2>
+        <p class="sub">The free wheel is the starting point. The Pro Bundle turns it into a full year of follow-through.</p>
+        <ul>
+          <li><b>8-sheet automated Excel workbook</b> (Sample + Blank): review with radar chart, up to 12 goals with progress bars, monthly plan, full-year habit tracker with streaks, and budget &amp; savings tracker.</li>
+          <li><b>Offline Pro web app</b>: one HTML file that works without internet, with a 12-month habit tracker, 800-row budget ledger, JSON backup and CSV export.</li>
+          <li><b>PDF Quick Start Guide</b>.</li>
+          <li>Works in Excel, Google Sheets, LibreOffice; no macros.</li>
+        </ul>
+        <div class="btns">
+          <!-- CHECKOUT LINK: when Gumroad / Payhip is ready, replace data-checkout="" below with the live product URL, e.g. data-checkout="https://yourname.gumroad.com/l/2027-planner". The button then opens checkout directly instead of the request modal. -->
+          <button class="btn dark" id="proBtn" data-checkout="">Get the Pro Bundle — $9</button>
+          <span class="note" style="align-self:center">Instant download · One-time payment</span>
+        </div>
+      </div>
+      <div class="mock" aria-hidden="true">
+        <div class="sheet"><b>Start Here</b><span>Guide &amp; navigation</span></div>
+        <div class="sheet"><b>Dashboard</b><span>Year at a glance</span></div>
+        <div class="sheet"><b>2026 Review</b><span>Life wheel radar chart</span></div>
+        <div class="sheet"><b>2027 Goals</b><span>12 goals · auto progress</span></div>
+        <div class="sheet"><b>Monthly Plan</b><span>12 months · 3 key actions</span></div>
+        <div class="sheet"><b>Habit Tracker</b><span>365 days · streaks</span></div>
+        <div class="sheet"><b>Budget &amp; Savings Tracker</b><span>800 rows · savings goal</span></div>
+        <div class="sheet"><b>Settings</b><span>Categories &amp; year</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  Made by Alicmake · Free tool · <span id="footUrl"></span><br>
+  Nothing you enter is uploaded. Clearing your browser data will reset the planner.
+</footer>
+
+<div class="modal-bg" id="proModal" role="dialog" aria-modal="true" aria-labelledby="proTitle">
+  <div class="modal">
+    <button class="close" id="closeModal" aria-label="Close">×</button>
+    <span class="price">Pro Bundle · $9</span>
+    <h3 id="proTitle">2026 Review × 2027 Complete Workbench</h3>
+    <p class="note">What's inside the download:</p>
+    <ul>
+      <li><b>01 · Excel Workbench — Sample</b>: 8 sheets filled with example data so you can see how everything works.</li>
+      <li><b>02 · Excel Workbench — Blank</b>: the clean version to use for your own 2027.</li>
+      <li><b>03 · Offline Pro web app</b>: habit tracker for all 12 months, budget ledger, backup &amp; CSV export, works offline on phone or computer.</li>
+      <li><b>Quick Start Guide (PDF)</b>.</li>
+    </ul>
+    <p>Online checkout is coming very soon. Until then, request your copy by email and we'll reply with payment and download details:</p>
+    <div class="btns">
+      <a class="btn gold" id="mailtoBtn" href="mailto:caif32306@gmail.com?subject=2027%20Planner%20Pro%20Bundle%20(%249)">✉ Request the Pro Bundle by email</a>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:18px 0">
+    <label class="f" for="notifyEmail">Or leave your email and we'll let you know when checkout opens</label>
+    <div class="row">
+      <input type="email" id="notifyEmail" placeholder="you@example.com" autocomplete="email">
+      <button class="btn dark" id="notifyBtn">Notify me</button>
+    </div>
+    <p class="note" id="notifyMsg" style="margin-top:8px">Your email is only saved in this browser on this device; it is not sent anywhere automatically.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var AREAS = ["Health","Career","Finances","Growth","Family","Relationships","Fun & Hobbies","Mental Peace"];
+var SHORT = ["Health","Career","Finances","Growth","Family","Friends","Fun","Peace"];
+var KEY = "lifeWheel2027_v1";
+var SITE_URL = "alicmer.github.io/2027-life-wheel-planner";
+var DEFAULTS = {scores:[6,7,5,7,7,6,4,6], goals:[{t:"",s:"",g:""},{t:"",s:"",g:""},{t:"",s:"",g:""}], theme:"", name:""};
+
+function load(){
+  try{ var s = localStorage.getItem(KEY); if(s){ var d = JSON.parse(s); return Object.assign(JSON.parse(JSON.stringify(DEFAULTS)), d); } }catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+var state = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function clamp(v){ v = Math.round(Number(v)); if(isNaN(v)) v = 5; return Math.max(1, Math.min(10, v)); }
+function toast(m){ var t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(function(){t.style.display="none";},2200); }
+
+// ---------- sliders ----------
+var slidersEl = document.getElementById("sliders");
+slidersEl.innerHTML = AREAS.map(function(a,i){
+  return '<div class="slider-row"><label for="s'+i+'">'+esc(a)+'</label><input type="range" id="s'+i+'" min="1" max="10" step="1" value="'+clamp(state.scores[i])+'" aria-label="'+esc(a)+' score"><output id="o'+i+'">'+clamp(state.scores[i])+'</output></div>';
+}).join("");
+function paintSlider(el){ var p = (el.value-1)/9*100; el.style.setProperty("--p", p+"%"); }
+AREAS.forEach(function(_,i){
+  var el = document.getElementById("s"+i); paintSlider(el);
+  el.addEventListener("input", function(){ state.scores[i] = clamp(el.value); document.getElementById("o"+i).textContent = state.scores[i]; paintSlider(el); save(); update(); });
+});
+
+// ---------- stats ----------
+function summary(){
+  var sc = state.scores.map(clamp);
+  var avg = sc.reduce(function(a,b){return a+b;},0)/sc.length;
+  var mx = Math.max.apply(null, sc), mn = Math.min.apply(null, sc);
+  var strengths = AREAS.filter(function(_,i){return sc[i]===mx;});
+  var focusIdx = sc.indexOf(mn);
+  return {scores:sc, avg:avg, lifeScore: Math.round(avg*10), strengths:strengths, focus: AREAS[focusIdx], focusScore: mn, topScore: mx};
+}
+
+// ---------- radar (SVG) ----------
+function radarSVG(scores, size){
+  var cx=210, cy=190, R=132, n=8;
+  function pt(i,v,r){ var a=-Math.PI/2 + i*2*Math.PI/n; var rr=(r==null?R:r)*v/10; return [cx+Math.cos(a)*rr, cy+Math.sin(a)*rr]; }
+  var s = '';
+  for(var k=2;k<=10;k+=2){ s += '<polygon points="'+AREAS.map(function(_,i){return pt(i,k).map(function(x){return x.toFixed(1);}).join(",");}).join(" ")+'" fill="'+(k===10?'#fbfaf7':'none')+'" stroke="#e3ddcf" stroke-width="1"/>'; }
+  AREAS.forEach(function(a,i){ var p=pt(i,10); s += '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#e3ddcf"/>'; });
+  var pts = scores.map(function(v,i){ return pt(i,v).map(function(x){return x.toFixed(1);}).join(","); }).join(" ");
+  s += '<polygon points="'+pts+'" fill="rgba(224,165,38,.32)" stroke="#d99a1b" stroke-width="3" stroke-linejoin="round"/>';
+  scores.forEach(function(v,i){ var p=pt(i,v); s += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="5" fill="#14213d" stroke="#fff" stroke-width="2"/>'; });
+  AREAS.forEach(function(a,i){
+    var ang=-Math.PI/2 + i*2*Math.PI/n; var lx=cx+Math.cos(ang)*(R+26), ly=cy+Math.sin(ang)*(R+26);
+    var anchor = Math.abs(Math.cos(ang))<0.3 ? "middle" : (Math.cos(ang)>0 ? "start" : "end");
+    s += '<text x="'+lx.toFixed(1)+'" y="'+(ly+ (Math.sin(ang)>0.3?8:Math.sin(ang)<-0.3?-2:5)).toFixed(1)+'" text-anchor="'+anchor+'" font-size="14" font-weight="600" fill="#14213d" font-family="Segoe UI, Arial, sans-serif">'+esc(a)+'</text>';
+    var vp = pt(i, scores[i]); var vx = cx + (vp[0]-cx)*1.0, vy = vp[1];
+  });
+  return s;
+}
+function drawRadar(){ document.getElementById("radar").innerHTML = radarSVG(state.scores.map(clamp)); }
+
+// ---------- goals ----------
+var goalList = document.getElementById("goalList");
+goalList.innerHTML = [0,1,2].map(function(i){
+  var g = state.goals[i] || {t:"",s:"",g:""};
+  var ph = ["e.g. Build an emergency fund","e.g. Workouts completed","e.g. Books read"][i];
+  return '<div class="goal"><div class="n">'+(i+1)+'</div>'+
+    '<div class="g-title"><label class="f" for="gt'+i+'">Goal</label><input type="text" id="gt'+i+'" maxlength="60" placeholder="'+ph+'" value="'+esc(g.t)+'"></div>'+
+    '<div><label class="f" for="gs'+i+'">Start</label><input type="text" id="gs'+i+'" maxlength="20" placeholder="e.g. $1,000" value="'+esc(g.s)+'"></div>'+
+    '<div><label class="f" for="gg'+i+'">Target</label><input type="text" id="gg'+i+'" maxlength="20" placeholder="e.g. $6,000" value="'+esc(g.g)+'"></div></div>';
+}).join("");
+[0,1,2].forEach(function(i){
+  [["gt","t"],["gs","s"],["gg","g"]].forEach(function(p){
+    document.getElementById(p[0]+i).addEventListener("input", function(e){ state.goals[i] = state.goals[i] || {t:"",s:"",g:""}; state.goals[i][p[1]] = e.target.value; save(); drawCard(); });
+  });
+});
+var themeEl = document.getElementById("theme"), nameEl = document.getElementById("myname");
+themeEl.value = state.theme || ""; nameEl.value = state.name || "";
+themeEl.addEventListener("input", function(){ state.theme = themeEl.value; save(); drawCard(); });
+nameEl.addEventListener("input", function(){ state.name = nameEl.value; save(); drawCard(); });
+
+// ---------- share card (Canvas) ----------
+function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function fitText(ctx, text, maxW){ if(ctx.measureText(text).width <= maxW) return text; var t=text; while(t.length>1 && ctx.measureText(t+"…").width > maxW) t=t.slice(0,-1); return t+"…"; }
+function drawWheelOnCanvas(ctx, cx, cy, R, scores){
+  var n=8;
+  function pt(i,v){ var a=-Math.PI/2 + i*2*Math.PI/n; return [cx+Math.cos(a)*R*v/10, cy+Math.sin(a)*R*v/10]; }
+  for(var k=2;k<=10;k+=2){ ctx.beginPath(); for(var i=0;i<n;i++){ var p=pt(i,k); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); } ctx.closePath(); ctx.strokeStyle="rgba(255,255,255,.16)"; ctx.lineWidth=1.5; ctx.stroke(); }
+  for(var j=0;j<n;j++){ var q=pt(j,10); ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(q[0],q[1]); ctx.strokeStyle="rgba(255,255,255,.16)"; ctx.stroke(); }
+  ctx.beginPath(); scores.forEach(function(v,i){ var p=pt(i,v); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); }); ctx.closePath();
+  ctx.fillStyle="rgba(242,181,68,.38)"; ctx.fill(); ctx.strokeStyle="#f2b544"; ctx.lineWidth=4; ctx.lineJoin="round"; ctx.stroke();
+  scores.forEach(function(v,i){ var p=pt(i,v); ctx.beginPath(); ctx.arc(p[0],p[1],7,0,Math.PI*2); ctx.fillStyle="#fff"; ctx.fill(); });
+  ctx.font="600 22px 'Segoe UI', Arial, sans-serif"; ctx.fillStyle="#e6ebf7";
+  for(var m=0;m<n;m++){
+    var a=-Math.PI/2 + m*2*Math.PI/n; var lx=cx+Math.cos(a)*(R+34), ly=cy+Math.sin(a)*(R+34);
+    ctx.textAlign = Math.abs(Math.cos(a))<0.3 ? "center" : (Math.cos(a)>0 ? "left" : "right");
+    ctx.textBaseline = Math.sin(a)<-0.3 ? "bottom" : (Math.sin(a)>0.3 ? "top" : "middle");
+    ctx.fillText(AREAS[m], lx, ly);
+  }
+  ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+}
+function renderCard(canvas){
+  var ctx = canvas.getContext("2d"), W=1080, H=1080;
+  var sum = summary();
+  var bg = ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,"#14213d"); bg.addColorStop(1,"#22345c");
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="rgba(242,181,68,.10)"; ctx.beginPath(); ctx.arc(980,80,260,0,Math.PI*2); ctx.fill();
+  // header
+  ctx.fillStyle="#f2b544"; rr(ctx,64,58,14,44,4); ctx.fill();
+  ctx.fillStyle="#ffffff"; ctx.font="800 46px 'Segoe UI', Arial, sans-serif"; ctx.fillText("My 2027 Life Wheel", 96, 96);
+  ctx.fillStyle="#b9c4dc"; ctx.font="500 24px 'Segoe UI', Arial, sans-serif";
+  ctx.fillText(state.name ? state.name + " · 2026 review & 2027 goals" : "2026 review & 2027 goals", 96, 132);
+  // wheel
+  drawWheelOnCanvas(ctx, 372, 445, 150, sum.scores);
+  // score panel
+  rr(ctx,640,190,376,440,24); ctx.fillStyle="rgba(255,255,255,.07)"; ctx.fill();
+  ctx.fillStyle="#b9c4dc"; ctx.font="700 20px 'Segoe UI', Arial, sans-serif"; ctx.fillText("LIFE SCORE", 672, 236);
+  ctx.fillStyle="#f2b544"; ctx.font="800 110px 'Segoe UI', Arial, sans-serif"; ctx.fillText(String(sum.lifeScore), 672, 344);
+  var numW = ctx.measureText(String(sum.lifeScore)).width;
+  ctx.fillStyle="#b9c4dc"; ctx.font="600 30px 'Segoe UI', Arial, sans-serif"; ctx.fillText("/ 100", 672 + numW + 14, 342);
+  // fix /100 placement
+  ctx.fillStyle="rgba(255,255,255,.12)"; ctx.fillRect(672,366,312,2);
+  ctx.fillStyle="#b9c4dc"; ctx.font="700 18px 'Segoe UI', Arial, sans-serif"; ctx.fillText("TOP STRENGTH", 672, 400);
+  ctx.fillStyle="#7fd1a8"; ctx.font="800 34px 'Segoe UI', Arial, sans-serif"; ctx.fillText(fitText(ctx, sum.strengths.join(" · ") + "  (" + sum.topScore + ")", 320), 672, 440);
+  ctx.fillStyle="#b9c4dc"; ctx.font="700 18px 'Segoe UI', Arial, sans-serif"; ctx.fillText("#1 FOCUS FOR 2027", 672, 500);
+  ctx.fillStyle="#ff9b94"; ctx.font="800 34px 'Segoe UI', Arial, sans-serif"; ctx.fillText(fitText(ctx, sum.focus + "  (" + sum.focusScore + ")", 320), 672, 540);
+  if(state.theme && state.theme.trim()){ ctx.fillStyle="#b9c4dc"; ctx.font="700 18px 'Segoe UI', Arial, sans-serif"; ctx.fillText("MY 2027", 672, 586); ctx.fillStyle="#ffffff"; ctx.font="700 26px 'Segoe UI', Arial, sans-serif"; ctx.fillText(fitText(ctx, state.theme.trim(), 320), 672, 618); }
+  // goals
+  ctx.fillStyle="#ffffff"; ctx.font="800 30px 'Segoe UI', Arial, sans-serif"; ctx.fillText("My Top 3 Goals for 2027", 64, 740);
+  var any=false;
+  for(var i=0;i<3;i++){
+    var g = state.goals[i] || {}; var y = 770 + i*72;
+    rr(ctx,64,y,952,60,14); ctx.fillStyle="rgba(255,255,255,.07)"; ctx.fill();
+    ctx.beginPath(); ctx.arc(98,y+30,20,0,Math.PI*2); ctx.fillStyle="#f2b544"; ctx.fill();
+    ctx.fillStyle="#14213d"; ctx.font="800 22px 'Segoe UI', Arial, sans-serif"; ctx.textAlign="center"; ctx.fillText(String(i+1), 98, y+38); ctx.textAlign="left";
+    var title = (g.t||"").trim(); if(title) any=true;
+    ctx.fillStyle = title ? "#ffffff" : "#8e9ab5"; ctx.font="600 26px 'Segoe UI', Arial, sans-serif";
+    ctx.fillText(fitText(ctx, title || "Goal " + (i+1), 560), 134, y+39);
+    var s=(g.s||"").trim(), t=(g.g||"").trim();
+    if(s || t){ var txt = (s||"?") + "  →  " + (t||"?"); ctx.fillStyle="#f2b544"; ctx.font="700 24px 'Segoe UI', Arial, sans-serif"; ctx.textAlign="right"; ctx.fillText(fitText(ctx, txt, 300), 992, y+38); ctx.textAlign="left"; }
+  }
+  // footer
+  ctx.fillStyle="rgba(255,255,255,.12)"; ctx.fillRect(64,1006,952,1);
+  ctx.fillStyle="#b9c4dc"; ctx.font="500 22px 'Segoe UI', Arial, sans-serif"; ctx.fillText("Make your own free Life Wheel →", 64, 1046);
+  ctx.fillStyle="#f2b544"; ctx.font="700 22px 'Segoe UI', Arial, sans-serif"; ctx.textAlign="right"; ctx.fillText(SITE_URL, 1016, 1046); ctx.textAlign="left";
+}
+function drawCard(){ renderCard(document.getElementById("cardPreview")); }
+
+function update(){
+  var sum = summary();
+  drawRadar();
+  document.getElementById("lifeScore").innerHTML = sum.lifeScore + '<span style="font-size:15px;color:#5b6475;font-weight:600"> / 100</span>';
+  document.getElementById("strength").textContent = sum.strengths.join(" · ") + " (" + sum.topScore + ")";
+  document.getElementById("focus").textContent = sum.focus + " (" + sum.focusScore + ")";
+  drawCard();
+}
+
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var c = document.createElement("canvas"); c.width=1080; c.height=1080; renderCard(c);
+  c.toBlob(function(blob){
+    if(!blob){ toast("Sorry, your browser could not create the image."); return; }
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="my-2027-life-wheel.png"; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast("Your 2027 Life Wheel card is downloading.");
+  }, "image/png");
+});
+document.getElementById("shareXBtn").addEventListener("click", function(){
+  var sum = summary();
+  var text = "My 2026 Life Score: " + sum.lifeScore + "/100. Top strength: " + sum.strengths[0] + ". #1 focus for 2027: " + sum.focus + ".\n\nMake your own 2027 Life Wheel (free):";
+  var url = "https://" + SITE_URL + "/";
+  window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener");
+});
+
+// ---------- Pro modal ----------
+var modal = document.getElementById("proModal");
+document.getElementById("proBtn").addEventListener("click", function(){
+  var link = this.getAttribute("data-checkout");
+  if(link){ window.open(link, "_blank", "noopener"); return; }
+  modal.classList.add("open"); document.getElementById("closeModal").focus();
+});
+function closeModal(){ modal.classList.remove("open"); }
+document.getElementById("closeModal").addEventListener("click", closeModal);
+modal.addEventListener("click", function(e){ if(e.target===modal) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeModal(); });
+document.getElementById("notifyBtn").addEventListener("click", function(){
+  var v = document.getElementById("notifyEmail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ document.getElementById("notifyMsg").textContent = "Please enter a valid email address."; return; }
+  try{ var list = JSON.parse(localStorage.getItem("lifeWheel2027_notify") || "[]"); if(list.indexOf(v)<0) list.push(v); localStorage.setItem("lifeWheel2027_notify", JSON.stringify(list)); }catch(e){}
+  // To actually collect emails, connect this form to a free form service or your checkout provider's audience list.
+  document.getElementById("notifyMsg").textContent = "Thanks! Saved on this device. To be sure we reach you, you can also email caif32306@gmail.com.";
+});
+
+document.getElementById("footUrl").textContent = SITE_URL;
+update();
+})();
+</script>
+</body>
+</html>
